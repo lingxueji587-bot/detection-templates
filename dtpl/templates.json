@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "templates": [
+    {
+      "id": "sigma.win_service_nonbin",
+      "kind": "sigma",
+      "path": "templates/sigma/win_service_nonbin.yml",
+      "title": "Service ImagePath with non-binary extension",
+      "description": "Sigma rule for a Windows service whose ImagePath ends with an image/script extension (.jpg, .tmp, ...). Covers T1543.003 driver/service abuse.",
+      "vars": {
+        "title": {"required": true, "description": "Rule title"},
+        "rule_uuid": {"required": true, "description": "Stable rule id (UUID)"},
+        "description": {"required": true, "description": "What the rule detects"},
+        "author": {"required": false, "default": "detection-templates", "description": "Author"},
+        "date": {"required": false, "default": "2026-12-23", "description": "ISO date"},
+        "service_name": {"required": false, "default": "TCLService", "description": "Service key name"}
+      }
+    },
+    {
+      "id": "sigma.win_run_key_value",
+      "kind": "sigma",
+      "path": "templates/sigma/win_run_key_value.yml",
+      "title": "Run key value with suspicious name",
+      "description": "Sigma rule for Run/RunOnce registry values with a given name (e.g. SecurityHealth impersonation).",
+      "vars": {
+        "title": {"required": true, "description": "Rule title"},
+        "rule_uuid": {"required": true, "description": "Stable rule id (UUID)"},
+        "description": {"required": true, "description": "What the rule detects"},
+        "author": {"required": false, "default": "detection-templates", "description": "Author"},
+        "date": {"required": false, "default": "2026-12-23", "description": "ISO date"},
+        "run_value": {"required": true, "description": "Value name in the Run key"}
+      }
+    },
+    {
+      "id": "sigma.win_defender_exclusion",
+      "kind": "sigma",
+      "path": "templates/sigma/win_defender_exclusion.yml",
+      "title": "Defender exclusion path added",
+      "description": "Sigma rule for Event 4657 ObjectName containing a Defender exclusions key.",
+      "vars": {
+        "title": {"required": true, "description": "Rule title"},
+        "rule_uuid": {"required": true, "description": "Stable rule id (UUID)"},
+        "description": {"required": true, "description": "What the rule detects"},
+        "author": {"required": false, "default": "detection-templates", "description": "Author"},
+        "date": {"required": false, "default": "2026-12-23", "description": "ISO date"},
+        "exclusion_key": {"required": false, "default": "\\Microsoft\\Windows Defender\\Exclusions\\Paths", "description": "ObjectName substring"}
+      }
+    },
+    {
+      "id": "splunk.win_run_key",
+      "kind": "splunk",
+      "path": "templates/splunk/win_run_key.spl",
+      "title": "Run key persistence (Splunk)",
+      "description": "Splunk search for Run-key registry set events matching a value name or path fragment.",
+      "vars": {
+        "index": {"required": false, "default": "wineventlog", "description": "Index name"},
+        "run_value": {"required": true, "description": "Value name in the Run key"},
+        "path_fragment": {"required": true, "description": "Path fragment in the value data"},
+        "lookback_days": {"required": false, "default": "30", "description": "Earliest window in days"}
+      }
+    },
+    {
+      "id": "defender_xdr.driver_hash",
+      "kind": "defender-xdr",
+      "path": "templates/defender_xdr/driver_hash.kql",
+      "title": "Driver image load by SHA-256 (Defender XDR)",
+      "description": "Advanced hunting query for a driver image load by SHA-256 (BYOVD hunting).",
+      "vars": {
+        "lookback_days": {"required": false, "default": "7", "description": "Lookback window in days"},
+        "driver_sha256": {"required": true, "description": "SHA-256 of the driver image"}
+      }
+    },
+    {
+      "id": "elastic_eql.service_imagepath",
+      "kind": "elastic-eql",
+      "path": "templates/elastic_eql/service_imagepath.eql",
+      "title": "Service registry path write (EQL)",
+      "description": "EQL query for registry writes under the given service key.",
+      "vars": {
+        "service_name": {"required": false, "default": "TCLService", "description": "Service key name"}
+      }
+    },
+    {
+      "id": "suricata.dns_query_domain",
+      "kind": "suricata",
+      "path": "templates/suricata/dns_query_domain.rules",
+      "title": "DNS query for a domain",
+      "description": "Suricata rule matching DNS queries that end with the given domain.",
+      "vars": {
+        "rule_msg": {"required": true, "description": "Rule message"},
+        "domain": {"required": true, "description": "Domain suffix (lowercase)"},
+        "sid": {"required": true, "description": "Signature id"},
+        "rev": {"required": false, "default": "1", "description": "Revision"},
+        "classtype": {"required": false, "default": "trojan-activity", "description": "Classification"}
+      }
+    },
+    {
+      "id": "yara.sha256_match",
+      "kind": "yara",
+      "path": "templates/yara/sha256_match.yar",
+      "title": "PE file by SHA-256 (YARA)",
+      "description": "YARA rule matching a PE by SHA-256, bounded by file size.",
+      "vars": {
+        "rule_name": {"required": true, "description": "YARA rule identifier"},
+        "description": {"required": true, "description": "Rule description"},
+        "author": {"required": false, "default": "detection-templates", "description": "Author"},
+        "sha256": {"required": true, "description": "SHA-256 hex (64 chars)"},
+        "max_size_mb": {"required": false, "default": "64", "description": "Upper file size bound in MB"}
+      }
+    }
+  ]
+}

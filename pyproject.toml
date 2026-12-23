@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detection-templates"
+version = "0.1.0"
+description = "Detection rule templates (Sigma, Splunk, KQL, EQL, Suricata, YARA) with {{placeholder}} variables"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [{name = "silverfox-oss"}]
+keywords = ["sigma", "splunk", "kql", "eql", "suricata", "yara", "detection-engineering", "threat-intelligence"]
+
+[project.optional-dependencies]
+check = ["pyyaml", "yara-python"]
+
+[project.scripts]
+dtpl = "dtpl.cli:main"
+
+[tool.setuptools]
+packages = ["dtpl"]
+
+[tool.setuptools.package-data]
+dtpl = ["templates.json", "templates/**/*", "examples/*.json"]

@@ -1,0 +1,6 @@
+DeviceImageLoadEvents
+| where Timestamp > ago({{lookback_days}}d)
+| where ActionType == "ImageLoad"
+| where SHA256 =~ "{{driver_sha256}}"
+| project Timestamp, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc

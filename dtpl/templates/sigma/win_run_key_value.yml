@@ -1,0 +1,22 @@
+title: {{title}}
+id: {{rule_uuid}}
+status: test
+description: {{description}}
+author: {{author}}
+date: {{date}}
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith:
+      - '\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\{{run_value}}'
+      - '\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce\{{run_value}}'
+      - '\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run\{{run_value}}'
+  condition: selection
+falsepositives:
+  - Software legitimately using this value name (check the image path in Details)
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1547.001

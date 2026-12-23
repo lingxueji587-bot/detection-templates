@@ -1,0 +1,4 @@
+index={{index}} earliest=-{{lookback_days}}d (EventCode=13 OR EventCode=14) TargetObject="*\\Microsoft\\Windows\\CurrentVersion\\Run*" TargetObject="*{{run_value}}*"
+| stats count min(_time) as first_seen max(_time) as last_seen values(Details) as value_data by ComputerName, User, TargetObject
+| convert ctime(first_seen) ctime(last_seen)
+| search value_data="*{{path_fragment}}*"

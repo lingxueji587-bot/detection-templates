@@ -1,0 +1,1 @@
+alert dns $HOME_NET any -> $EXTERNAL_NET any (msg:"{{rule_msg}}"; dns.query; content:"{{domain}}"; nocase; endswith; fast_pattern; classtype:{{classtype}}; sid:{{sid}}; rev:{{rev}};)

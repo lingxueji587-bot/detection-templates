@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install check deps
+        run: pip install pyyaml yara-python
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate templates
+        run: python -m dtpl validate
+      - name: Render examples
+        run: python -m dtpl render-all --vars dtpl/examples/silverfox.json --out out

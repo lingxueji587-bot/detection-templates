@@ -1,0 +1,1 @@
+registry where event.action == "modification" and registry.path : "HKEY_LOCAL_MACHINE\\SYSTEM\\*\\Services\\{{service_name}}\\ImagePath"

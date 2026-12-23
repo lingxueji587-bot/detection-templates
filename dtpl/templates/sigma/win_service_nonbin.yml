@@ -1,0 +1,28 @@
+title: {{title}}
+id: {{rule_uuid}}
+status: test
+description: {{description}}
+author: {{author}}
+date: {{date}}
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|endswith: '\CurrentControlSet\Services\{{service_name}}\ImagePath'
+  selection_ext:
+    Details|endswith:
+      - '.jpg'
+      - '.jpeg'
+      - '.png'
+      - '.bmp'
+      - '.gif'
+      - '.tmp'
+  condition: selection_key and selection_ext
+falsepositives:
+  - Legitimate software installing a service from an unusual image path
+level: high
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1543.003

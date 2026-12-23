@@ -1,0 +1,20 @@
+title: {{title}}
+id: {{rule_uuid}}
+status: test
+description: {{description}}
+author: {{author}}
+date: {{date}}
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4657
+    ObjectName|contains: '{{exclusion_key}}'
+  condition: selection
+falsepositives:
+  - Administrators adding exclusions through the UI or GPO
+level: medium
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
